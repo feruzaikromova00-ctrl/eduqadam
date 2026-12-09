@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1728">
+  <meta name="description" content="EDUQADAM — har bir o‘quvchining o‘z bilim yo‘li bor.">
+  <title>EDUQADAM — Aqlli ta’lim platformasi</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="EDUQADAM bosh sahifa">
+        <span class="brand-mark">E</span>
+        <span><b>EDUQADAM</b><small>LEARNING PLATFORM</small></span>
+      </a>
+      <div class="side-label" data-i18n="workspace">ISH MAYDONI</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span><span data-i18n="dashboard">Bosh sahifa</span></button>
+        <button class="nav-item" data-page="subjects"><span>▤</span><span data-i18n="subjects">Fanlar</span></button>
+        <button class="nav-item" data-page="quiz"><span>◎</span><span data-i18n="tests">Testlar</span></button>
+        <button class="nav-item" data-page="progress"><span>↗</span><span data-i18n="progress">Bilim xaritasi</span></button>
+        <button class="nav-item" data-page="planner"><span>▦</span><span data-i18n="plan">Shaxsiy reja</span></button>
+        <button class="nav-item role-only" data-role="teacher,admin" data-page="teacher"><span>▣</span><span data-i18n="teacherPanel">O‘qituvchi paneli</span></button>
+        <button class="nav-item role-only" data-role="admin" data-page="admin"><span>⚙</span><span data-i18n="adminPanel">Admin paneli</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><i></i><span data-i18n="offlineReady">Offline rejim tayyor</span></div>
+        <div class="mini-user"><div class="avatar">S</div><div><b id="sideUser">Student</b><small id="sideRole">O‘quvchi</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+        <div class="crumb"><span data-i18n="platform">Ta’lim platformasi</span><b>/</b><strong id="pageTitle">Bosh sahifa</strong></div>
+        <div class="top-actions">
+          <select id="language" aria-label="Til">
+            <option value="uz">UZ</option><option value="en">EN</option><option value="ru">RU</option>
+          </select>
+          <button class="icon-btn" id="installBtn" hidden title="Ilovani o‘rnatish">↓</button>
+          <button class="profile-chip" id="profileButton"><span class="avatar small">S</span><span id="topUser">Student</span><span>⌄</span></button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div><div class="eyebrow" data-i18n="personalSpace">SHAXSIY TA’LIM MAYDONI</div><h1><span data-i18n="hello">Salom</span>, <span id="welcomeName">Student</span> <span class="wave">✦</span></h1><p data-i18n="welcomeText">Bugun bilim sari yana bir qadam tashlang.</p></div>
+            <div class="date-chip" id="todayDate"></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-copy"><span class="hero-tag" data-i18n="dailyGoal">BUGUNGI MAQSAD</span><h2 data-i18n="heroTitle">Kichik qadamlar.<br> Katta natijalar.</h2><p data-i18n="heroText">Har kuni ozgina o‘rganish — ertangi katta yutuqning boshlanishi.</p><button class="primary-btn" data-go="quiz"><span data-i18n="startLearning">O‘rganishni boshlash</span> <b>↗</b></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-emoji">✦</div><div class="float-card fc-one">+12 XP</div><div class="float-card fc-two">◎ 85%</div></div>
+          </div>
+          <div class="section-heading"><div><h2 data-i18n="overview">Umumiy ko‘rsatkichlar</h2><p data-i18n="overviewSub">O‘quv faoliyatingizning qisqacha tahlili</p></div><span class="subtle-badge">LIVE DEMO</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span data-i18n="completedTests">Bajarilgan testlar</span><span class="stat-icon purple">✓</span></div><strong id="statTests">0</strong><small data-i18n="testsDone">ta test yakunlandi</small></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="averageScore">O‘rtacha natija</span><span class="stat-icon teal">％</span></div><strong id="statAverage">—</strong><small data-i18n="acrossTests">barcha testlar bo‘yicha</small></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="learningPoints">Bilim ballari</span><span class="stat-icon orange">✦</span></div><strong id="statPoints">0</strong><small data-i18n="pointsEarned">to‘plangan ball</small></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="studyStreak">O‘qish faolligi</span><span class="stat-icon blue">↗</span></div><strong id="statStreak">0</strong><small data-i18n="daysActive">faol o‘quv kuni</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-heading"><div><h3 data-i18n="continueLearning">O‘rganishni davom ettiring</h3><p data-i18n="recommended">Siz uchun tavsiya etilgan fanlar</p></div><button class="text-btn" data-go="subjects" data-i18n="viewAll">Barchasi →</button></div><div class="subject-list" id="recommendedSubjects"></div></article>
+            <article class="panel goal-panel"><div class="panel-heading"><div><h3 data-i18n="weeklyGoal">Haftalik maqsad</h3><p data-i18n="steadyProgress">Muntazamlik — muvaffaqiyat kaliti</p></div><span class="target-icon">◎</span></div><div class="goal-ring" id="goalRing"><div><b id="goalPercent">0%</b><small data-i18n="completed">bajarildi</small></div></div><p class="goal-caption" id="goalCaption">Haftalik maqsadingizni boshlang.</p></article>
+          </div>
+        </div>
+
+        <div class="page" id="page-subjects">
+          <div class="page-intro"><div class="eyebrow" data-i18n="learnExplore">O‘RGANISH VA KASHF ETISH</div><h1 data-i18n="allSubjects">Barcha fanlar</h1><p data-i18n="subjectsIntro">O‘zingizga kerakli fanni tanlang va bilimlaringizni mustahkamlang.</p></div>
+          <div class="subject-grid" id="allSubjects"></div>
+        </div>
+
+        <div class="page" id="page-quiz">
+          <div class="page-intro"><div class="eyebrow" data-i18n="knowledgeCheck">BILIMNI TEKSHIRISH</div><h1 data-i18n="practiceTests">Mini testlar</h1><p data-i18n="quizIntro">Qisqa testlar orqali bilim darajangizni aniqlang.</p></div>
+          <div class="quiz-layout">
+            <div class="panel quiz-panel">
+              <div class="quiz-meta"><span class="subtle-badge" id="quizSubject">ENGLISH</span><span id="questionCount">1 / 5</span></div>
+              <div class="progress-track"><div id="quizProgress"></div></div>
+              <div id="quizArea">
+                <h2 id="questionText">Testni boshlash uchun fanni tanlang.</h2>
+                <div class="answer-list" id="answerList"></div>
+                <div class="quiz-footer"><button class="secondary-btn" id="resetQuiz" data-i18n="restart">Qayta boshlash</button><button class="primary-btn" id="nextQuestion" disabled data-i18n="nextQuestion">Keyingi savol →</button></div>
+              </div>
+              <div id="quizResult" hidden></div>
+            </div>
+            <aside class="panel quiz-aside"><div class="aside-symbol">✧</div><h3 data-i18n="everyStep">Har bir qadam muhim</h3><p data-i18n="quizTip">Xato javob — bu o‘rganish uchun yangi imkoniyat. Shoshilmang va diqqat bilan javob bering.</p><div class="tip-line"><span>✦</span><span data-i18n="tipOne">Savolni oxirigacha o‘qing.</span></div><div class="tip-line"><span>✦</span><span data-i18n="tipTwo">Natijangizdan xulosa chiqaring.</span></div></aside>
+          </div>
+        </div>
+
+        <div class="page" id="page-progress">
+          <div class="page-intro"><div class="eyebrow" data-i18n="yourGrowth">SIZNING RIVOJLANISHINGIZ</div><h1 data-i18n="knowledgeMap">Bilim xaritasi</h1><p data-i18n="progressIntro">Natijalaringizni kuzating va keyingi maqsadlaringizni belgilang.</p></div>
+          <div class="progress-cards" id="progressCards"></div>
+          <div class="panel"><div class="panel-heading"><div><h3 data-i18n="subjectPerformance">Fanlar bo‘yicha natijalar</h3><p data-i18n="basedOnTests">Bajarilgan testlar asosida</p></div></div><div id="subjectPerformance"></div></div>
+          <div class="panel history-panel"><div class="panel-heading"><div><h3 data-i18n="recentActivity">So‘nggi faoliyat</h3><p data-i18n="recentActivitySub">Oxirgi test natijalari</p></div></div><div id="activityList"></div></div>
+        </div>
+
+        <div class="page" id="page-planner">
+          <div class="page-intro"><div class="eyebrow" data-i18n="smallSteps">KICHIK QADAMLAR</div><h1 data-i18n="myPlan">Mening rejam</h1><p data-i18n="plannerIntro">Bugungi vazifalarni belgilang va o‘z maqsadingiz sari harakat qiling.</p></div>
+          <div class="planner-layout"><div class="panel"><div class="panel-heading"><div><h3 data-i18n="todayTasks">Bugungi vazifalar</h3><p data-i18n="taskSub">Bajarilgan vazifalarni belgilang</p></div><span class="subtle-badge" id="taskCount">0/3</span></div><div class="task-list" id="taskList"></div></div><div class="panel quote-panel"><div class="quote-mark">“</div><h3 data-i18n="quoteText">Muvaffaqiyat — har kuni takrorlangan kichik harakatlar yig‘indisi.</h3><p data-i18n="quoteAuthor">EDUQADAM tamoyili</p></div></div>
+        </div>
+
+        <div class="page" id="page-teacher">
+          <div class="page-intro"><div class="eyebrow">EDUQADAM / TEACHER</div><h1 data-i18n="teacherTitle">O‘qituvchi paneli</h1><p data-i18n="teacherIntro">Sinf faoliyati bo‘yicha demo ko‘rsatkichlar.</p></div>
+          <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span data-i18n="demoStudents">Namuna o‘quvchilar</span><span class="stat-icon purple">♙</span></div><strong>24</strong><small data-i18n="sampleData">namunaviy ma’lumot</small></article><article class="stat-card"><div class="stat-top"><span data-i18n="classAverage">Sinf o‘rtachasi</span><span class="stat-icon teal">％</span></div><strong>78%</strong><small data-i18n="sampleData">namunaviy ma’lumot</small></article><article class="stat-card"><div class="stat-top"><span data-i18n="activeTasks">Faol topshiriqlar</span><span class="stat-icon orange">▤</span></div><strong>6</strong><small data-i18n="sampleData">namunaviy ma’lumot</small></article><article class="stat-card"><div class="stat-top"><span data-i18n="needSupport">Yordam kerak</span><span class="stat-icon blue">◎</span></div><strong>3</strong><small data-i18n="sampleData">namunaviy ma’lumot</small></article></div>
+          <div class="panel"><div class="panel-heading"><div><h3 data-i18n="teacherTools">O‘qituvchi vositalari</h3><p data-i18n="teacherToolsSub">Keyingi versiyada mavjud bo‘ladigan funksiyalar</p></div></div><div class="feature-list"><div>＋ <span data-i18n="createAssignment">Test va topshiriq yaratish</span><span class="coming" data-i18n="planned">Rejada</span></div><div>▥ <span data-i18n="classReports">Sinf natijalari hisoboti</span><span class="coming" data-i18n="planned">Rejada</span></div><div>✉ <span data-i18n="feedback">O‘quvchiga fikr bildirish</span><span class="coming" data-i18n="planned">Rejada</span></div></div></div>
+        </div>
+
+        <div class="page" id="page-admin">
+          <div class="page-intro"><div class="eyebrow">EDUQADAM / ADMIN</div><h1 data-i18n="adminTitle">Administrator paneli</h1><p data-i18n="adminIntro">Platforma sozlamalari va demo tizim holati.</p></div>
+          <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span data-i18n="platformStatus">Platforma holati</span><span class="stat-icon teal">●</span></div><strong data-i18n="active">Faol</strong><small data-i18n="localDemo">mahalliy demo</small></article><article class="stat-card"><div class="stat-top"><span data-i18n="languages">Tillar</span><span class="stat-icon purple">文</span></div><strong>3</strong><small>UZ / EN / RU</small></article><article class="stat-card"><div class="stat-top"><span data-i18n="availableSubjects">Fanlar</span><span class="stat-icon orange">▤</span></div><strong>4</strong><small data-i18n="starterContent">boshlang‘ich kontent</small></article><article class="stat-card"><div class="stat-top"><span data-i18n="storage">Saqlash</span><span class="stat-icon blue">▣</span></div><strong data-i18n="device">Qurilma</strong><small>LocalStorage</small></article></div>
+          <div class="panel"><div class="panel-heading"><div><h3 data-i18n="demoControls">Demo boshqaruvi</h3><p data-i18n="demoControlsSub">Sinov ma’lumotlarini boshqarish</p></div></div><div class="admin-actions"><button class="secondary-btn" id="exportData" data-i18n="exportResults">Natijalarni yuklab olish (.json)</button><button class="danger-btn" id="clearData" data-i18n="clearResults">Mahalliy natijalarni tozalash</button></div><p class="fine-print" data-i18n="adminNote">Bu prototipda rollar namoyish uchun. Haqiqiy administrator huquqlari server orqali himoyalanishi kerak.</p></div>
+        </div>
+        <footer class="footer"><span>© 2026 EDUQADAM</span><span data-i18n="footerTag">Har bir o‘quvchi uchun yangi imkoniyat.</span><span>v1.0.0</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="profileDialog" class="modal">
+    <form method="dialog" class="modal-card" id="profileForm">
+      <div class="modal-head"><div><span class="eyebrow" data-i18n="demoProfile">DEMO PROFIL</span><h2 data-i18n="profileSettings">Profil sozlamalari</h2></div><button class="close-btn" value="cancel" aria-label="Yopish">×</button></div>
+      <label data-i18n="displayName">Ko‘rinadigan ism</label><input id="nameInput" maxlength="28" value="Student" required>
+      <label data-i18n="role">Foydalanuvchi roli</label><select id="roleSelect"><option value="student">O‘quvchi</option><option value="teacher">O‘qituvchi</option><option value="admin">Administrator</option></select>
+      <p class="fine-print" data-i18n="roleDemoNote">Rollar faqat interfeysni sinash uchun. Bu xavfsiz autentifikatsiya emas.</p>
+      <button class="primary-btn full-btn" id="saveProfile" value="default" data-i18n="saveChanges">Saqlash</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

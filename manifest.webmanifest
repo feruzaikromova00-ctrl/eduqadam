@@ -1,0 +1,19 @@
+{
+  "name": "EDUQADAM — Aqlli ta’lim platformasi",
+  "short_name": "EDUQADAM",
+  "description": "Har bir o‘quvchining o‘z bilim yo‘li bor.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1423",
+  "theme_color": "#0b1728",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
