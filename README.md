@@ -1,42 +1,12 @@
-# EDUQADAM — v1.0 prototype
+# EDUQADAM Kids — test prototipi
 
-EDUQADAM is a multilingual educational PWA prototype for school learners.
+## Ishga tushirish
+1. ZIP arxivni to‘liq chiqarib oling.
+2. `index.html` faylini Yandex Browser yoki Chrome orqali oching.
+3. Sinfni va ismingizni tanlang, fan kartasini bosing.
 
-## Included
-- Uzbek, English and Russian interface language selection
-- Student, teacher and administrator demo views
-- Subject cards: English, Mathematics, Science and History
-- Five-question quizzes with automatic scoring
-- Local progress dashboard and recent activity
-- Daily task checklist
-- Local JSON export and demo-data reset
-- PWA manifest and service worker for offline caching
+Test: har bir fan va har bir sinf uchun 15 savol. Yangi urinishda savollar to‘plami qayta aralashtiriladi; oldingi natijalar qiyinlik darajasini tanlashga yordam beradi. Javob variantlari ham aralashtiriladi.
 
-## Run locally
-A service worker requires localhost or HTTPS. From this folder, run:
+Natijalar shu brauzerda LocalStorage orqali saqlanadi. Sertifikatni chop etish oynasidan PDF sifatida saqlash mumkin. Ota-ona/o‘qituvchi hisobotlari hozircha shu qurilmadagi natijalarni ko‘rsatadigan demo bo‘limdir; haqiqiy akkauntlar va qurilmalararo sinxronlash uchun server va ma’lumotlar bazasi kerak.
 
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser.
-
-## Install as a PWA
-1. Open the site using localhost or an HTTPS host.
-2. In a supported browser, choose "Install app" or "Add to Home Screen".
-3. The app shell and core files are cached for offline use after the first successful load.
-
-## Important prototype limitations
-- The profile role switch is a demonstration only, not real authentication or access control.
-- Data is stored in the current browser using LocalStorage. It is not synchronized between devices.
-- Teacher and administrator panels contain sample data and planned-feature placeholders.
-- There is no cloud database, real AI model, student roster, or teacher assignment workflow yet.
-- Do not enter real student personal data in this demo.
-
-## Suggested next production steps
-1. Add secure authentication and role-based authorization on a backend.
-2. Add a database and server-side validation.
-3. Build teacher assignment creation and class management.
-4. Add age-appropriate privacy notices and school consent procedures.
-5. Add tested curriculum-aligned question banks and learning recommendations.
-6. Conduct accessibility, security, and mobile-device testing.
+Internet talab qilinmaydi. PWA offline cache uchun lokal server yoki HTTPS kerak.
